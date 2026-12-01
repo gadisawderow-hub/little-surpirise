@@ -1,0 +1,8 @@
+body{
+    background-color: green;
+    color: white;
+    display: flex;
+    float: left;
+    width: 100%;
+    
+}
