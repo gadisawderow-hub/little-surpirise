@@ -1,4 +1,4 @@
-document.title = "GADO'S friends Prank Dor funny | A Love Note";
+document.title = "GADO'S friends Prank for funny | A Love Note";
 
 document.body.className = "love-page";
 document.body.innerHTML = `
