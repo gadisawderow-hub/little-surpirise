@@ -5,7 +5,7 @@ document.body.innerHTML = `
   <main class="app">
     <header class="intro">
       <p class="eyebrow">Gado prank ✨</p>
-      <h1>Our Next Chapter</h1>
+      <h1>Madaala hiriyummaa!!</h1>
       <p class="intro-copy">A sweet, playful way to make a note for someone special. 💌</p>
     </header>
 
@@ -26,8 +26,8 @@ document.body.innerHTML = `
             Your sex / gender
             <select name="yourGender" required>
               <option value="" selected disabled>Choose one</option>
-              <option>Woman</option>
-              <option>Man</option>
+              <option>female</option>
+              <option>male</option>
               <option>Non-binary</option>
               <option>Another identity</option>
               <option>Prefer not to say</option>
@@ -55,12 +55,12 @@ document.body.innerHTML = `
         </div>
 
         <label>
-          How do they usually treat you?
+          yeroo Baay'ee Akkmitti sitti Dhiyaatu?
           <select name="treatment" required>
-            <option value="" selected disabled>Choose the closest answer</option>
-            <option value="respect">With kindness and respect</option>
-            <option value="unsure">Sometimes well, sometimes I'm unsure</option>
-            <option value="disrespect">Without the respect I deserve</option>
+            <option value="" selected disabled>Deebii Qabatamaa Filadhu</option>
+            <option value="respect">jaalala fi kabajaan</option>
+            <option value="unsure">yeroo tokko tokko Gaariidha ,garuu qabatamaa Miti!</option>
+            <option value="disrespect">Jibba naaf qaba</option>
           </select>
         </label>
 
@@ -87,6 +87,16 @@ document.body.innerHTML = `
         <p class="year-label">Your just-for-fun <span id="next-year"></span> outlook</p>
         <p id="forecast" class="forecast"></p>
         <p id="outlook-copy" class="outlook-copy"></p>
+        <div class="love-score" aria-label="Just-for-fun love percentage">
+          <div class="love-score-header">
+            <span>Love match</span>
+            <strong id="love-percent">0%</strong>
+          </div>
+          <div class="love-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="love-meter-fill"></span>
+          </div>
+          <p id="love-score-copy" class="love-score-copy"></p>
+        </div>
         <div class="divider"></div>
         <p id="love-note" class="love-note"></p>
         <p class="wealth-note">About money: no one can know whether a person will be rich or poor from a name, age, or gender. Kindness, honesty, effort, and shared goals matter far more. 🌱</p>
@@ -142,6 +152,12 @@ pageStyles.textContent = `
   .year-label { margin: 12px 0 8px; color: #725e70; }
   .forecast { display: inline-block; margin: 8px 0; padding: 10px 16px; border-radius: 999px; color: #653e61; background: #f7e6f0; font-size: 1.15rem; font-weight: 700; }
   .outlook-copy { max-width: 500px; margin: 12px auto; color: #554854; line-height: 1.7; }
+  .love-score { max-width: 500px; margin: 16px auto 0; padding: 14px 16px; border: 1px solid #ead7e5; border-radius: 14px; background: rgba(255,255,255,.72); text-align: left; }
+  .love-score-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; color: #654461; font-size: .95rem; }
+  .love-score-header strong { color: #a44f76; font-size: 1.15rem; }
+  .love-meter { height: 12px; overflow: hidden; border-radius: 999px; background: #eadfe8; }
+  .love-meter span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #d887a8, #8b5cb2); transition: width .6s ease; }
+  .love-score-copy { margin: 9px 0 0; color: #756a75; font-size: .86rem; line-height: 1.45; text-align: center; }
   .divider { width: 64px; height: 2px; margin: 22px auto; background: #e7bfd3; }
   .love-note { max-width: 500px; margin: 0 auto; color: #663d5c; font-size: 1.15rem; font-weight: 600; line-height: 1.7; }
   .wealth-note { max-width: 500px; margin: 22px auto 0; padding: 14px; border-radius: 12px; color: #62545f; background: #f7f0f7; font-size: .9rem; line-height: 1.6; }
@@ -186,6 +202,26 @@ form.addEventListener("submit", (event) => {
   let forecast;
   let outlook;
   let note;
+  let lovePercent;
+  let scoreCopy;
+
+  const relationshipScores = {
+    respect: { grow: 96, unsure: 74, space: 58 },
+    unsure: { grow: 68, unsure: 54, space: 39 },
+    disrespect: { grow: 32, unsure: 20, space: 12 }
+  };
+
+  lovePercent = relationshipScores[treatment][plan];
+
+  if (lovePercent >= 85) {
+    scoreCopy = "Nama Ajaa'iba Baay'ee wal Jaalattuum.";
+  } else if (lovePercent >= 65) {
+    scoreCopy = "There is real potential if you keep communicating and growing together.";
+  } else if (lovePercent >= 40) {
+    scoreCopy = "This relationship needs honest talks, patience, and clear boundaries.";
+  } else {
+    scoreCopy = "Put safety and self-respect first. You deserve kindness every day.";
+  }
 
   if (treatment === "disrespect") {
     forecast = "Pause and put your wellbeing first 🌧️";
@@ -215,6 +251,10 @@ form.addEventListener("submit", (event) => {
   document.querySelector("#forecast").textContent = forecast;
   document.querySelector("#outlook-copy").textContent = outlook;
   document.querySelector("#love-note").textContent = note;
+  document.querySelector("#love-percent").textContent = `${lovePercent}%`;
+  document.querySelector("#love-meter-fill").style.width = `${lovePercent}%`;
+  document.querySelector(".love-meter").setAttribute("aria-valuenow", String(lovePercent));
+  document.querySelector("#love-score-copy").textContent = scoreCopy;
   document.querySelector("#next-year").textContent = String(new Date().getFullYear() + 1);
   result.hidden = false;
   result.scrollIntoView({ behavior: "smooth", block: "start" });
