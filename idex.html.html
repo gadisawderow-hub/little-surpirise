@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal</title>
+    <style>
+        body {
+            max-width: 820px;
+            margin: 40px auto;
+            font-family: Arial, sans-serif;
+            padding: 0 16px;
+        }
+        h1 {
+            color: rgb(122, 23,23);
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            color: rgb(122, 23,23);
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 16px;
+            padding: 10px 18px;
+            cursor: pointer;
+        }
+        section[hidden] {
+            display: none;
+        }
+        #message {
+            min-height: 20px;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+        .notice {
+            color: #555;
+            font-size: 0.9rem;
+        }
+        .profile-card {
+            padding: 14px;
+            margin: 10px 0;
+            background: #f3f3f3;
+            border-radius: 6px;
+        }
+        .study-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .study-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            background: #fff;
+        }
+        .study-card h3 {
+            margin-top: 0;
+            color: rgb(122, 23, 23);
+        }
+        .study-card ul {
+            padding-left: 20px;
+        }
+        .question {
+            margin: 18px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .question label {
+            display: block;
+            margin: 6px 0;
+            color: #333;
+            font-weight: normal;
+        }
+        .quiz-result {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #eef5ee;
+        }
+        @media (max-width: 650px) {
+            .study-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Registration Portal</h1>
+    <p id="message" aria-live="polite"></p>
+
+    <section id="registrationSection">
+        <h2>Create an account</h2>
+        <form id="registrationForm">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username"
+                   minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+"
+                   title="Use 3-20 letters, numbers, or underscores" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="new-password"
+                   minlength="8" required>
+
+            <label for="confirmPassword">Confirm password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword"
+                   autocomplete="new-password" required>
+
+            <button type="submit">Submit Registration</button>
+        </form>
+        <p class="notice">Demo portal: accounts are saved in this browser only. Do not use a real password.</p>
+    </section>
+
+    <section id="loginSection" hidden>
+        <h2>Log in</h2>
+        <form id="loginForm">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" name="username" autocomplete="username" required>
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="password"
+                   autocomplete="current-password" required>
+
+            <button type="submit">Log in</button>
+        </form>
+    </section>
+
+    <section id="dashboardSection" hidden>
+        <h2 id="welcomeHeading">Welcome</h2>
+        <p>Your registration details:</p>
+        <div class="profile-card"><strong>Full name:</strong> <span id="profileName"></span></div>
+        <div class="profile-card"><strong>Username:</strong> <span id="profileUsername"></span></div>
+        <div class="profile-card"><strong>Email:</strong> <span id="profileEmail"></span></div>
+        <div class="profile-card"><strong>Account status:</strong> Active</div>
+        <div class="profile-card"><strong>Member since:</strong> <span id="profileDate"></span></div>
+
+        <h2>Grade 12 Biology - Unit 3: The Human Body</h2>
+        <div class="study-grid">
+            <article class="study-card">
+                <h3>Study Notes</h3>
+                <h4>Organization and Homeostasis</h4>
+                <ul>
+                    <li>The body is organized from cells to tissues, organs, organ systems, and organism.</li>
+                    <li>Homeostasis is the maintenance of a stable internal environment.</li>
+                    <li>Negative feedback reverses a change; positive feedback increases a change.</li>
+                </ul>
+                <h4>Major Organ Systems</h4>
+                <ul>
+                    <li><strong>Circulatory:</strong> heart, blood, and vessels transport materials.</li>
+                    <li><strong>Respiratory:</strong> lungs exchange oxygen and carbon dioxide.</li>
+                    <li><strong>Digestive:</strong> breaks down food and absorbs nutrients.</li>
+                    <li><strong>Nervous:</strong> detects stimuli and coordinates rapid responses.</li>
+                    <li><strong>Endocrine:</strong> hormones regulate growth, metabolism, and reproduction.</li>
+                    <li><strong>Excretory:</strong> kidneys remove metabolic wastes and control water balance.</li>
+                </ul>
+                <h4>Digestion and Circulation</h4>
+                <ul>
+                    <li>Amylase begins starch digestion in the mouth; protease begins protein digestion in the stomach.</li>
+                    <li>Small-intestinal villi increase surface area for absorption.</li>
+                    <li>Arteries carry blood away from the heart; veins carry blood toward it.</li>
+                    <li>Red blood cells carry oxygen using hemoglobin.</li>
+                </ul>
+            </article>
+
+            <article class="study-card">
+                <h3>Quiz - 10 Questions</h3>
+                <form id="biologyQuiz">
+                    <div class="question">
+                        <p>1. What is the basic unit of structure and function in the human body?</p>
+                        <label><input type="radio" name="q1" value="a" required> Organ</label>
+                        <label><input type="radio" name="q1" value="b"> Tissue</label>
+                        <label><input type="radio" name="q1" value="c"> Cell</label>
+                    </div>
+                    <div class="question">
+                        <p>2. Which process maintains a stable internal environment?</p>
+                        <label><input type="radio" name="q2" value="a" required> Homeostasis</label>
+                        <label><input type="radio" name="q2" value="b"> Respiration</label>
+                        <label><input type="radio" name="q2" value="c"> Digestion</label>
+                    </div>
+                    <div class="question">
+                        <p>3. Where does gas exchange mainly occur?</p>
+                        <label><input type="radio" name="q3" value="a" required> Bronchi</label>
+                        <label><input type="radio" name="q3" value="b"> Alveoli</label>
+                        <label><input type="radio" name="q3" value="c"> Trachea</label>
+                    </div>
+                    <div class="question">
+                        <p>4. Which organ filters blood and produces urine?</p>
+                        <label><input type="radio" name="q4" value="a" required> Liver</label>
+                        <label><input type="radio" name="q4" value="b"> Kidney</label>
+                        <label><input type="radio" name="q4" value="c"> Pancreas</label>
+                    </div>
+                    <div class="question">
+                        <p>5. Which blood vessels carry blood away from the heart?</p>
+                        <label><input type="radio" name="q5" value="a" required> Veins</label>
+                        <label><input type="radio" name="q5" value="b"> Arteries</label>
+                        <label><input type="radio" name="q5" value="c"> Capillaries</label>
+                    </div>
+                    <div class="question">
+                        <p>6. What molecule in red blood cells carries oxygen?</p>
+                        <label><input type="radio" name="q6" value="a" required> Hemoglobin</label>
+                        <label><input type="radio" name="q6" value="b"> Insulin</label>
+                        <label><input type="radio" name="q6" value="c"> Amylase</label>
+                    </div>
+                    <div class="question">
+                        <p>7. Which organ system produces hormones?</p>
+                        <label><input type="radio" name="q7" value="a" required> Endocrine system</label>
+                        <label><input type="radio" name="q7" value="b"> Skeletal system</label>
+                        <label><input type="radio" name="q7" value="c"> Muscular system</label>
+                    </div>
+                    <div class="question">
+                        <p>8. Where is most nutrient absorption completed?</p>
+                        <label><input type="radio" name="q8" value="a" required> Stomach</label>
+                        <label><input type="radio" name="q8" value="b"> Small intestine</label>
+                        <label><input type="radio" name="q8" value="c"> Large intestine</label>
+                    </div>
+                    <div class="question">
+                        <p>9. What type of feedback reverses a change from normal?</p>
+                        <label><input type="radio" name="q9" value="a" required> Negative feedback</label>
+                        <label><input type="radio" name="q9" value="b"> Positive feedback</label>
+                        <label><input type="radio" name="q9" value="c"> Reflex feedback</label>
+                    </div>
+                    <div class="question">
+                        <p>10. Which enzyme begins starch digestion in the mouth?</p>
+                        <label><input type="radio" name="q10" value="a" required> Pepsin</label>
+                        <label><input type="radio" name="q10" value="b"> Lipase</label>
+                        <label><input type="radio" name="q10" value="c"> Amylase</label>
+                    </div>
+                    <button type="submit">Submit Quiz</button>
+                    <button type="reset">Reset</button>
+                </form>
+                <div id="quizResult" class="quiz-result" hidden></div>
+            </article>
+        </div>
+        <button type="button" id="logoutButton">Log out</button>
+    </section>
+
+    <script>
+        const registrationForm = document.getElementById("registrationForm");
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const storageKey = "registeredUsers";
+        const sections = [
+            document.getElementById("registrationSection"),
+            document.getElementById("loginSection"),
+            document.getElementById("dashboardSection")
+        ];
+
+        function getRegisteredUsers() {
+            const savedUsers = localStorage.getItem(storageKey);
+            if (savedUsers === null) {
+                return [];
+            }
+            const users = JSON.parse(savedUsers);
+            if (!Array.isArray(users)) {
+                throw new Error("Saved account data is invalid.");
+            }
+            return users;
+        }
+
+        function showSection(activeSection) {
+            sections.forEach(section => {
+                section.hidden = section !== activeSection;
+            });
+        }
+
+        function makeSalt() {
+            return Array.from(crypto.getRandomValues(new Uint8Array(16)))
+                .map(byte => byte.toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        async function hashPassword(password, saltHex) {
+            const salt = new Uint8Array(saltHex.match(/.{2}/g).map(byte => parseInt(byte, 16)));
+            const key = await crypto.subtle.importKey(
+                "raw",
+                new TextEncoder().encode(password),
+                "PBKDF2",
+                false,
+                ["deriveBits"]
+            );
+            const bits = await crypto.subtle.deriveBits(
+                { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" },
+                key,
+                256
+            );
+            return Array.from(new Uint8Array(bits))
+                .map(byte => byte.toString(16).padStart(2, "0"))
+                .join("");
+        }
+
+        function showMessage(text, color) {
+            message.textContent = text;
+            message.style.color = color;
+        }
+
+        registrationForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                showMessage("Passwords do not match.", "red");
+                return;
+            }
+
+            try {
+                const users = getRegisteredUsers();
+                const normalizedUsername = username.toLowerCase();
+
+                if (users.some(user => typeof user.username === "string" &&
+                    user.username.toLowerCase() === normalizedUsername)) {
+                    showMessage("That username is already registered.", "red");
+                    return;
+                }
+
+                if (users.some(user => user.email === email)) {
+                    showMessage("This email address has already registered.", "red");
+                    return;
+                }
+
+                const passwordSalt = makeSalt();
+                const passwordHash = await hashPassword(password, passwordSalt);
+                users.push({
+                    fullName,
+                    email,
+                    username,
+                    passwordSalt,
+                    passwordHash,
+                    createdAt: new Date().toISOString()
+                });
+                localStorage.setItem(storageKey, JSON.stringify(users));
+
+                registrationForm.reset();
+                document.getElementById("loginUsername").value = username;
+                showSection(document.getElementById("loginSection"));
+                showMessage("Registration complete. Log in to view your account.", "green");
+            } catch (error) {
+                console.error("Registration failed:", error);
+                showMessage("Registration could not be saved. Check browser storage and try again.", "red");
+            }
+        });
+
+        loginForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const username = document.getElementById("loginUsername").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            try {
+                const users = getRegisteredUsers();
+                const user = users.find(account => typeof account.username === "string" &&
+                    account.username.toLowerCase() === username.toLowerCase());
+
+                if (!user || !user.passwordSalt || !user.passwordHash ||
+                    await hashPassword(password, user.passwordSalt) !== user.passwordHash) {
+                    showMessage("Username or password is incorrect.", "red");
+                    return;
+                }
+
+                document.getElementById("welcomeHeading").textContent = `Welcome, ${user.fullName}!`;
+                document.getElementById("profileName").textContent = user.fullName;
+                document.getElementById("profileUsername").textContent = user.username;
+                document.getElementById("profileEmail").textContent = user.email;
+                document.getElementById("profileDate").textContent =
+                    new Date(user.createdAt).toLocaleDateString();
+                document.getElementById("loginPassword").value = "";
+                showSection(document.getElementById("dashboardSection"));
+                showMessage("", "");
+            } catch (error) {
+                console.error("Login failed:", error);
+                showMessage("Login could not be completed. Check browser storage and try again.", "red");
+            }
+        });
+
+        document.getElementById("logoutButton").addEventListener("click", function () {
+            loginForm.reset();
+            showSection(document.getElementById("loginSection"));
+            showMessage("You have logged out.", "green");
+        });
+
+        const biologyQuiz = document.getElementById("biologyQuiz");
+        const quizResult = document.getElementById("quizResult");
+        const quizAnswers = {
+            q1: "c", q2: "a", q3: "b", q4: "b", q5: "b",
+            q6: "a", q7: "a", q8: "b", q9: "a", q10: "c"
+        };
+
+        biologyQuiz.addEventListener("submit", function (event) {
+            event.preventDefault();
+            let score = 0;
+
+            Object.entries(quizAnswers).forEach(([question, answer]) => {
+                const selected = biologyQuiz.querySelector(`input[name="${question}"]:checked`);
+                if (selected && selected.value === answer) {
+                    score += 1;
+                }
+            });
+
+            const percentage = score * 10;
+            quizResult.hidden = false;
+            quizResult.textContent =
+                `You scored ${score}/10 (${percentage}%). ` +
+                (score >= 7 ? "Excellent work!" : "Review the study notes and try again.");
+        });
+
+        biologyQuiz.addEventListener("reset", function () {
+            quizResult.hidden = true;
+        });
+    </script>
+</body>
+</html>
